@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #000;
+    font-family: 'Press Start 2P', Arial, sans-serif;
+}
+
+.game-container {
+    position: relative;
+    text-align: center;
+}
+
+#game-board {
+    background-color: #000;
+    border: 3px solid #00f;
+    display: grid;
+    gap: 0;
+    padding: 8px;
+    margin: 20px auto;
+}
+
+.cell {
+    width: 20px;
+    height: 20px;
+    background-color: #000;
+}
+
+.wall {
+    background-color: #00f;
+}
+
+.dot {
+    position: relative;
+}
+
+.dot::after {
+    content: '·';
+    position: absolute;
+    font-size: 20px;
+    color: #ffd700;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.pacman {
+    background-color: #ffff00;
+    border-radius: 50%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    animation: chomp 0.2s linear infinite;
+}
+
+.ghost {
+    background-color: #ff0000;
+    border-radius: 50% 50% 0 0;
+    position: relative;
+}
+
+.ghost::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    background: radial-gradient(circle, #ff0000 25%, transparent 25%),
+                radial-gradient(circle, #ff0000 25%, transparent 25%);
+    background-size: 8px 8px;
+    background-position: 0 0, 4px 0;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    color: #fff;
+    font-size: 16px;
+    margin: 10px 0;
+    text-align: center;
+}
+
+.high-score, .current-score {
+    color: #fff;
+    margin: 0 20px;
+}
+
+.lives-container {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 10px;
+    gap: 10px;
+}
+
+.lives-container .life {
+    width: 20px;
+    height: 20px;
+    background-color: #ffff00;
+    border-radius: 50%;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+#game-over, #win-screen, #ready-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: transparent;
+    padding: 20px;
+    text-align: center;
+    color: #ffff00;
+    font-size: 16px;
+    z-index: 100;
+}
+
+.ready {
+    color: #ffff00;
+    font-size: 16px;
+    margin-top: 10px;
+}
+
+.ghost-house {
+    background-color: #0000ff;
+    border: 1px solid #0000ff;
+}
+
+.hidden {
+    display: none;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #00f;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0000cc;
+}
+
+@keyframes chomp {
+    0% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    50% { clip-path: polygon(0 0, 50% 50%, 100% 100%, 0 100%); }
+    100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}

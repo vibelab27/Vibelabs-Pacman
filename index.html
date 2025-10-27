@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC-MAN</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <div class="high-score">HIGH SCORE: <span id="highScore">0</span></div>
+            <div class="current-score">SCORE: <span id="score">0</span></div>
+        </div>
+        <div id="game-board"></div>
+        <div class="lives-container">
+            <span id="lives"></span>
+        </div>
+        <div id="game-over" class="hidden">
+            <h2>GAME OVER</h2>
+            <div class="ready">PRESS SPACE TO PLAY</div>
+        </div>
+        <div id="win-screen" class="hidden">
+            <h2>YOU WIN!</h2>
+            <div class="ready">PRESS SPACE TO PLAY</div>
+        </div>
+        <div id="ready-screen">
+            <div class="ready">READY!</div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
